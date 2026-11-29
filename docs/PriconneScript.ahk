@@ -4,16 +4,6 @@ refShopY := 0
 F1:: {
     global refShopX
     global refShopY
-    if ImageSearch(&forwardX, &forwardY, 0, 0, A_ScreenWidth, A_ScreenHeight , "*30 C:\Users\willi\Downloads\forward.png") {
-	MouseMove forwardX, forwardY
-	Click
-	Sleep 1000
-	MouseClick "Left", 646, 814
-	
-
-    }
-
-    Sleep 10000
     if ImageSearch(&ShopX, &ShopY, 0, 0, A_ScreenWidth, A_ScreenHeight , "*30 C:\Users\willi\Downloads\shop.png") {
 	MouseMove ShopX - 450, ShopY + 200
 	refShopX := ShopX
@@ -49,6 +39,10 @@ F1:: {
     
 }
 
+F2:: {
+       
+}
+
 
 ;ask if to collect stamina
 AskStaminaCollection() {
@@ -65,7 +59,7 @@ StaminaCollection() {
 
     MouseMove refShopX - 150, refShopY + 200
     Click
-    Sleep 5000
+    Sleep 10000
     if ImageSearch(&closeX, &closeY, 0, 0, A_ScreenWidth, A_ScreenHeight , "*30 C:\Users\willi\Downloads\close.png") {
 	MouseClick "Left", closeX, closeY
 	Sleep 1000
@@ -77,11 +71,6 @@ StaminaCollection() {
 	Sleep 1000
     }
 
-}
-F2:: {
-    global refShopX
-    global refShopY
-    MouseMove refShopX + 150, refShopY
 }
 
 
@@ -98,10 +87,12 @@ AskStaminaUse() {
 ;using stamina
 StaminaUse(){
      MouseClick "Left", 646, 814
-     Sleep 2000
+     Sleep 3000
      if ImageSearch(&SkipX, &SkipY, 0, 0, A_ScreenWidth, A_ScreenHeight , "*30 C:\Users\willi\Downloads\Skip.png") {
 	MouseMove SkipX, SkipY
 	Click
+	Sleep 1000
+	askPreset()
 	Sleep 1000
 	MouseClick "Left", 2149, 1330
 	Sleep 1000
@@ -111,6 +102,10 @@ StaminaUse(){
 	Sleep 3000
 	MouseClick "Left", 1338, 1339
 	Sleep 2000
+	if ImageSearch(&okX, &okY, 0, 0, A_ScreenWidth, A_ScreenHeight , "*30 C:\Users\willi\Downloads\ok.png") {
+	    MouseClick "Left", okX, okY
+	    Sleep 2000
+	}
 	SecretShop()
 	MouseClick "Left", 1338, 1339
 	Sleep 1000	
@@ -120,6 +115,25 @@ StaminaUse(){
 	MouseClick "Left", backArrowX, backArrowY
 	Sleep 2000
     }
+}
+
+;ask which preset to use
+askPreset() {
+    Loop {
+	presetNum := InputBox("Which preset do you wish to run, from 1 to 7?", "Setup", , "1")
+	if presetNum.Result != "OK"{
+	    return
+	}
+	if IsInteger(presetNum.Value) && (presetNum.Value >= 1 && presetNum.Value <= 7) {
+	    break
+	} else {
+	    MsgBox "Please enter a whole number from 1 to 7"
+	}
+    }
+    Sleep 1000
+    if ImageSearch(&presetX, &presetY, 0, 0, A_ScreenWidth, A_ScreenHeight , "*30 C:\Users\willi\Downloads\Preset.png") {
+	MouseClick "Left", presetX + ((presetNum.Value - 1) * 300) + 15, presetY
+    } 
 }
 
 ;secret shop code
