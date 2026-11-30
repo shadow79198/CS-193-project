@@ -28,8 +28,20 @@ if the user wants to do the stamina related quests it needs to make sure that un
 Features you haven't built yet but plan to (pull these from your
 "Schedule" quadrant in the Eisenhower Matrix).
 
-- [ ] Desktop notifications
-- [ ] Multi-directory support
+- [x] Ask the user which stamina quests it wants it to run 
+- [ ] Buy certain specifications from the shop of the game
+- [ ] Have the script open the game
+
+
+## Limitations of the Script
+for now the code works with the english translation of the following repository and the game being on full screen
+
+https://github.com/tynave/PriconneReTL-Installer/releases/tag/2.3.0
+All credit is due to them since I'm only using their translated version of the game to make the program works, it only works with that patch since there can be translation differences
+between different patches so if you want to use this script make sure to use that translation patch
+
+Here is a link in order to download the game yourself
+https://discord.com/channels/413766882277982228/413818124136087573/1248912686805159946
 
 ## Author
 
