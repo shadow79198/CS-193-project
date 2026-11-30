@@ -166,7 +166,7 @@ ExtraQuest() {
 		MouseClick "Left", refShopX - 500, refShopY
 		Sleep 1000
 		MouseClick "Left", 1275, 1343
-		Sleep 1000
+		Sleep 2000
 		MouseClick "Left", 1275, 1343
 		Sleep 5000
 		MouseClick "Left", refShopX - 75, refShopY - 750
